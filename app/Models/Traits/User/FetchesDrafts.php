@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Models\Traits\User;
+
+use App\Enums\Post\PostStatus;
+
+trait FetchesDrafts
+{
+    public function getDraftPost():mixed
+    {
+        $draftPost = $this->posts()
+            ->where('status', PostStatus::DRAFT)
+            ->orderBy('is_ai_generated', 'desc')
+            ->orderBy('id', 'desc')
+            ->first();
+
+        return (empty($draftPost)) ? null : $draftPost;
+    }
+}

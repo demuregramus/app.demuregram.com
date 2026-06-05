@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class AiProfile extends Model
+{
+    protected $fillable = [
+        'user_id',
+        'avatar_status',
+        'model_name',
+        'personalized_style_data',
+    ];
+
+    protected $casts = [
+        'personalized_style_data' => 'array',
+    ];
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+}
